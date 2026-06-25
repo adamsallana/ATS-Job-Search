@@ -1,6 +1,4 @@
-# Seed companies for spreadsheet testing
-# Format: slug, name, ats
-
+# seed
 companies:
   - slug: stripe
     name: Stripe
@@ -25,6 +23,481 @@ companies:
   - slug: asana
     name: Asana
     ats: greenhouse
+
+  # pharma
+  - slug: genentech
+    name: Genentech
+    ats: greenhouse
+
+  - slug: modernatx
+    name: Moderna
+    ats: greenhouse
+
+  - slug: pfizer
+    name: Pfizer Digital
+    ats: greenhouse # verify slug
+
+  - slug: bms
+    name: Bristol Myers Squibb
+    ats: greenhouse # verify slug
+
+  - slug: astrazeneca
+    name: AstraZeneca Tech
+    ats: greenhouse # verify slug
+
+  - slug: gileadsciences
+    name: Gilead Sciences
+    ats: greenhouse # verify slug
+
+  - slug: vertex
+    name: Vertex Pharmaceuticals
+    ats: greenhouse # verify slug
+
+  - slug: amgen
+    name: Amgen
+    ats: greenhouse # verify slug
+
+  - slug: biogen
+    name: Biogen
+    ats: greenhouse # verify slug
+
+  - slug: regeneron
+    name: Regeneron
+    ats: greenhouse # verify slug
+
+  - slug: novartis
+    name: Novartis
+    ats: greenhouse # verify slug
+
+  - slug: gsk
+    name: GSK
+    ats: greenhouse # verify slug
+
+  - slug: sanofi
+    name: Sanofi
+    ats: greenhouse # verify slug
+
+  - slug: takeda
+    name: Takeda
+    ats: greenhouse # verify slug
+
+  - slug: eli-lilly
+    name: Eli Lilly
+    ats: greenhouse # verify slug
+
+  - slug: merck
+    name: Merck
+    ats: greenhouse # verify slug
+
+  - slug: abbvie
+    name: AbbVie
+    ats: greenhouse # verify slug
+
+  - slug: roche
+    name: Roche
+    ats: greenhouse # verify slug
+
+  # biotech
+  - slug: recursion
+    name: Recursion Pharmaceuticals
+    ats: greenhouse
+
+  - slug: insitro
+    name: insitro
+    ats: greenhouse
+
+  - slug: relaytx
+    name: Relay Therapeutics
+    ats: greenhouse
+
+  - slug: benchling
+    name: Benchling
+    ats: lever
+
+  - slug: sanabio
+    name: Sana Biotechnology
+    ats: greenhouse
+
+  - slug: ginkgobioworks
+    name: Ginkgo Bioworks
+    ats: greenhouse # verify slug
+
+  - slug: pathai
+    name: PathAI
+    ats: greenhouse # verify slug
+
+  - slug: helix
+    name: Helix
+    ats: greenhouse # verify slug
+
+  - slug: 10xgenomics
+    name: 10x Genomics
+    ats: greenhouse # verify slug
+
+  - slug: natera
+    name: Natera
+    ats: greenhouse # verify slug
+
+  - slug: mammothbiosciences
+    name: Mammoth Biosciences
+    ats: greenhouse # verify slug
+
+  - slug: caris
+    name: Caris Life Sciences
+    ats: greenhouse # verify slug
+
+  - slug: tessera
+    name: Tessera Therapeutics
+    ats: greenhouse # verify slug
+
+  - slug: arborbio
+    name: Arbor Biotechnologies
+    ats: greenhouse # verify slug
+
+  - slug: generatebiomedicines
+    name: Generate Biomedicines
+    ats: greenhouse # verify slug
+
+  - slug: twistbioscience
+    name: Twist Bioscience
+    ats: greenhouse # verify slug
+
+  - slug: sentibio
+    name: Senti Biosciences
+    ats: greenhouse # verify slug
+
+  - slug: alloytherapeutics
+    name: Alloy Therapeutics
+    ats: greenhouse # verify slug
+
+  - slug: pacb
+    name: Pacific Biosciences
+    ats: greenhouse # verify slug
+
+  # health_tech
+  - slug: flatiron
+    name: Flatiron Health
+    ats: greenhouse
+
+  - slug: tempus
+    name: Tempus
+    ats: greenhouse
+
+  - slug: devoted
+    name: Devoted Health
+    ats: greenhouse
+
+  - slug: nuna
+    name: Nuna
+    ats: greenhouse
+
+  - slug: color
+    name: Color Health
+    ats: lever
+
+  - slug: omada
+    name: Omada Health
+    ats: lever
+
+  - slug: cityblock
+    name: Cityblock Health
+    ats: lever
+
+  - slug: quartethealth
+    name: Quartet Health
+    ats: lever
+
+  - slug: oscarhealth
+    name: Oscar Health
+    ats: greenhouse # verify slug
+
+  - slug: hingehealth
+    name: Hinge Health
+    ats: greenhouse # verify slug
+
+  - slug: includedhealth
+    name: Included Health
+    ats: greenhouse # verify slug
+
+  - slug: aledade
+    name: Aledade
+    ats: greenhouse # verify slug
+
+  - slug: phreesia
+    name: Phreesia
+    ats: greenhouse # verify slug
+
+  - slug: verily
+    name: Verily
+    ats: greenhouse # verify slug
+
+  - slug: ro
+    name: Ro
+    ats: greenhouse # verify slug
+
+  - slug: headway
+    name: Headway
+    ats: greenhouse # verify slug
+
+  - slug: springhealth
+    name: Spring Health
+    ats: greenhouse # verify slug
+
+  - slug: collectivehealth
+    name: Collective Health
+    ats: greenhouse # verify slug
+
+  # pure_tech
+  - slug: notion
+    name: Notion
+    ats: greenhouse # verify slug
+
+  - slug: linear
+    name: Linear
+    ats: ashby # verify slug
+
+  - slug: vercel
+    name: Vercel
+    ats: greenhouse # verify slug
+
+  - slug: brex
+    name: Brex
+    ats: greenhouse
+
+  - slug: retool
+    name: Retool
+    ats: greenhouse # verify slug
+
+  - slug: rippling
+    name: Rippling
+    ats: greenhouse # verify slug
+
+  - slug: intercom
+    name: Intercom
+    ats: greenhouse # verify slug
+
+  - slug: shopify
+    name: Shopify
+    ats: greenhouse # verify slug
+
+  - slug: gitlab
+    name: GitLab
+    ats: greenhouse # verify slug
+
+  - slug: hashicorp
+    name: HashiCorp
+    ats: greenhouse # verify slug
+
+  - slug: discord
+    name: Discord
+    ats: greenhouse # verify slug
+
+  - slug: coda
+    name: Coda
+    ats: greenhouse # verify slug
+
+  - slug: webflow
+    name: Webflow
+    ats: greenhouse # verify slug
+
+  - slug: miro
+    name: Miro
+    ats: greenhouse # verify slug
+
+  - slug: clickup
+    name: ClickUp
+    ats: greenhouse # verify slug
+
+  - slug: zapier
+    name: Zapier
+    ats: greenhouse # verify slug
+
+  - slug: loom
+    name: Loom
+    ats: greenhouse # verify slug
+
+  - slug: launchdarkly
+    name: LaunchDarkly
+    ats: greenhouse # verify slug
+
+  # fintech
+  - slug: plaid
+    name: Plaid
+    ats: greenhouse # verify slug
+
+  - slug: chime
+    name: Chime
+    ats: greenhouse # verify slug
+
+  - slug: affirm
+    name: Affirm
+    ats: greenhouse # verify slug
+
+  - slug: ramp
+    name: Ramp
+    ats: greenhouse # verify slug
+
+  - slug: mercury
+    name: Mercury
+    ats: greenhouse # verify slug
+
+  - slug: robinhood
+    name: Robinhood
+    ats: greenhouse # verify slug
+
+  - slug: sofi
+    name: SoFi
+    ats: greenhouse # verify slug
+
+  - slug: current
+    name: Current
+    ats: greenhouse # verify slug
+
+  - slug: upgrade
+    name: Upgrade
+    ats: greenhouse # verify slug
+
+  - slug: public
+    name: Public
+    ats: greenhouse # verify slug
+
+  - slug: marqeta
+    name: Marqeta
+    ats: greenhouse # verify slug
+
+  - slug: truework
+    name: Truework
+    ats: greenhouse # verify slug
+
+  - slug: synctera
+    name: Synctera
+    ats: greenhouse # verify slug
+
+  - slug: narmi
+    name: Narmi
+    ats: greenhouse # verify slug
+
+  - slug: unit
+    name: Unit
+    ats: greenhouse # verify slug
+
+  - slug: sila
+    name: Sila
+    ats: greenhouse # verify slug
+
+  - slug: moderntreasury
+    name: Modern Treasury
+    ats: greenhouse # verify slug
+
+  - slug: block
+    name: Block
+    ats: greenhouse # verify slug
+
+  - slug: klarna
+    name: Klarna
+    ats: greenhouse # verify slug
+
+  # data_ai
+  - slug: dbtlabs
+    name: dbt Labs
+    ats: greenhouse # verify slug
+
+  - slug: huggingface
+    name: Hugging Face
+    ats: greenhouse # verify slug
+
+  - slug: scaleai
+    name: Scale AI
+    ats: greenhouse # verify slug
+
+  - slug: weightsandbiases
+    name: Weights & Biases
+    ats: greenhouse # verify slug
+
+  - slug: cohere
+    name: Cohere
+    ats: greenhouse # verify slug
+
+  - slug: snowflake
+    name: Snowflake
+    ats: greenhouse # verify slug
+
+  - slug: fivetran
+    name: Fivetran
+    ats: greenhouse # verify slug
+
+  - slug: astronomer
+    name: Astronomer
+    ats: greenhouse # verify slug
+
+  - slug: montecarlo
+    name: Monte Carlo
+    ats: greenhouse # verify slug
+
+  - slug: hex
+    name: Hex
+    ats: greenhouse # verify slug
+
+  - slug: dataiku
+    name: Dataiku
+    ats: greenhouse # verify slug
+
+  - slug: pinecone
+    name: Pinecone
+    ats: greenhouse # verify slug
+
+  - slug: tecton
+    name: Tecton
+    ats: greenhouse # verify slug
+
+  - slug: modal
+    name: Modal
+    ats: greenhouse # verify slug
+
+  - slug: replicate
+    name: Replicate
+    ats: greenhouse # verify slug
+
+  - slug: langchain
+    name: LangChain
+    ats: greenhouse # verify slug
+
+  - slug: baseten
+    name: Baseten
+    ats: greenhouse # verify slug
+
+  - slug: arizeai
+    name: Arize AI
+    ats: greenhouse # verify slug
+
+  - slug: anyscale
+    name: Anyscale
+    ats: greenhouse # verify slug
+
+  - slug: togetherai
+    name: Together AI
+    ats: greenhouse # verify slug
+
+  - slug: snorkelai
+    name: Snorkel AI
+    ats: greenhouse # verify slug
+
+  - slug: motherduck
+    name: MotherDuck
+    ats: greenhouse # verify slug
+
+  - slug: runpod
+    name: RunPod
+    ats: greenhouse # verify slug
+
+  - slug: comet
+    name: Comet
+    ats: greenhouse # verify slug
+
+# To add more companies:
+# 1. Find their ATS slug from the careers page URL.
+# 2. Add an entry under the relevant category.
+# 3. Re-run main.py
 
 # To add more companies:
 # 1. Find their Greenhouse slug from careers.{company}.com/jobs

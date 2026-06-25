@@ -19,6 +19,23 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Validate workflow inputs
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::GOOGLE_SERVICE_ACCOUNT_JSON is missing"
+            exit 1
+          fi
+
+          if [ -z "$GOOGLE_SHEET_ID" ]; then
+            echo "::error::GOOGLE_SHEET_ID is missing"
+            exit 1
+          fi
+
+          echo "Workflow inputs validated"
+
       - name: Run tracker
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
@@ -26,3 +43,9 @@ jobs:
           GOOGLE_SHEET_NAME: ${{ secrets.GOOGLE_SHEET_NAME }}
           MAX_JOBS: '50'
         run: python main.py
+
+      - name: Print failure summary
+        if: failure()
+        run: |
+          echo "Tracker workflow failed. Check the step above for the first error."
+          echo "Common causes: missing secrets, invalid service account JSON, or a sheet sharing problem."
