@@ -15,6 +15,13 @@ pip-delete-this-directory.txt
 # Generated output
 jobs_output.csv
 
+# Secrets / service account files
+secrets/
+credentials/
+*.service-account.json
+*.secret.json
+.env
+
 # IDE
 .vscode/
 .idea/

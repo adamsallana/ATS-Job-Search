@@ -1,8 +1,8 @@
-# Job Tracker — MVP
+# Job Tracker
 
 Automated aggregator of entry-level Biotech & SWE job postings from public ATS APIs.
 
-**Current scope:** Greenhouse only | 5 seed companies | CSV output | Manual trigger
+**Current scope:** Greenhouse first | CSV output plus optional Google Sheets sync | Manual trigger
 
 ---
 
@@ -34,6 +34,18 @@ pip install -r requirements.txt
 python -c "import requests; import yaml; print('✅ All dependencies installed')"
 ```
 
+### 3. Configure Google Sheets sync
+
+Set these environment variables before running the spreadsheet workflow:
+
+- `GOOGLE_SERVICE_ACCOUNT_JSON` - either the raw service account JSON or a path to a JSON file
+- `GOOGLE_SHEET_ID` - the target Google Sheet ID
+- `GOOGLE_SHEET_NAME` - optional; defaults to the first tab in the sheet
+
+In Google Sheets, create a tab with this header row in row 1:
+
+`Job ID | Company | Title | Category | Location | Remote? | Posted Date | Last Updated | ATS Platform | Apply URL | Status`
+
 ---
 
 ## Run
@@ -44,6 +56,23 @@ python main.py
 
 **Output:**
 - `jobs_output.csv` — new file created in repo root with all jobs fetched
+- If Google Sheets env vars are present, the same run also overwrites the target sheet with the latest rows
+
+## How To Test The Spreadsheet Workflow
+
+### Local test
+1. Create a Google Sheet and copy its sheet ID from the URL.
+2. Share the sheet with the service account email.
+3. Set `GOOGLE_SERVICE_ACCOUNT_JSON` and `GOOGLE_SHEET_ID` in your terminal.
+4. Optionally set `MAX_JOBS=50` for a quick smoke test.
+5. Run `python main.py`.
+6. Open the sheet and confirm the header row plus job rows were written.
+
+### GitHub Actions test
+1. Push the repo to GitHub.
+2. Go to the `Actions` tab.
+3. Run the `Run Job Tracker` workflow with `workflow_dispatch`.
+4. Confirm the job finishes successfully and the sheet updates.
 
 ---
 
@@ -62,11 +91,11 @@ python main.py
 2. Find company's Greenhouse slug from their careers page URL
    - Example: `https://boards.greenhouse.io/genentech/jobs` → slug is `genentech`
 3. Add new line:
-   ```yaml
-   - slug: newcompany
+    ```yaml
+    - slug: newcompany
      name: New Company Inc.
      ats: greenhouse
-   ```
+    ```
 4. Re-run: `python main.py`
 
 ### Troubleshooting
@@ -77,6 +106,7 @@ python main.py
 | `FileNotFoundError: config/companies.yaml` | Ensure you're in repo root when running `python main.py` |
 | `✗ Error: Failed to fetch genentech` | Company slug may be incorrect; verify in their Greenhouse URL, or company may not use Greenhouse |
 | CSV has 0 jobs | Check that company slugs are correct; try running with just `genentech` to verify API works |
+| Google Sheets sync fails with auth error | Re-check the service account JSON secret and confirm the sheet is shared with the service account email |
 
 ---
 
@@ -111,7 +141,7 @@ job-tracker/
 ## Next Phase (Not MVP)
 
 - [ ] Add Lever + Ashby API support
-- [ ] Google Sheets API integration (live updates instead of CSV)
+- [x] Google Sheets API integration for spreadsheet sync
 - [ ] GitHub Actions scheduler (automatic 6-hour runs)
 - [ ] Deduplication logic
 - [ ] Status tracking (Active/Closed)
@@ -123,6 +153,7 @@ job-tracker/
 - Python 3.9+
 - `requests` (HTTP client)
 - `pyyaml` (YAML config parsing)
+- `google-api-python-client` and `google-auth` for spreadsheet sync
 
 ---
 

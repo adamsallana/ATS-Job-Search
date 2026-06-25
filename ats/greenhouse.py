@@ -1,16 +1,17 @@
 """Greenhouse API client for fetching public job postings."""
 
 import requests
-from typing import List, Dict
+from typing import Dict, List, Optional
 
 GREENHOUSE_BASE_URL = "https://boards.greenhouse.io/v1/boards"
 
-def fetch_greenhouse_jobs(company_slug: str) -> List[Dict]:
+def fetch_greenhouse_jobs(company_slug: str, company_name: Optional[str] = None) -> List[Dict]:
     """
     Fetch all jobs for a company from Greenhouse public API.
     
     Args:
         company_slug: Company identifier from Greenhouse careers URL (e.g., 'genentech')
+        company_name: Optional display name for the company
     
     Returns:
         List of job records with fields: job_id, company, title, location, posted_date, apply_url
@@ -40,7 +41,7 @@ def fetch_greenhouse_jobs(company_slug: str) -> List[Dict]:
             # Build job record
             job_record = {
                 'job_id': f"gh_{job['id']}",
-                'company': company_slug.capitalize(),  # Use slug as company name for now
+                'company': company_name or company_slug.replace('-', ' ').title(),
                 'title': job.get('title', 'Unknown'),
                 'location': location,
                 'posted_date': job.get('published_at', '')[:10] if job.get('published_at') else 'Unknown',

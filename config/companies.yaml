@@ -1,29 +1,32 @@
-# Biotech & SWE companies using Greenhouse
-# Format: slug (from careers URL), name, ats platform
+# Seed companies for spreadsheet testing
+# Format: slug, name, ats
 
 companies:
-  - slug: genentech
-    name: Genentech
+  - slug: stripe
+    name: Stripe
     ats: greenhouse
-  
-  - slug: modernatx
-    name: Moderna
+
+  - slug: figma
+    name: Figma
     ats: greenhouse
-  
-  - slug: recursion
-    name: Recursion Pharmaceuticals
+
+  - slug: anthropic
+    name: Anthropic
     ats: greenhouse
-  
-  - slug: flatiron
-    name: Flatiron Health
+
+  - slug: airtable
+    name: Airtable
     ats: greenhouse
-  
-  - slug: nuna
-    name: Nuna
+
+  - slug: databricks
+    name: Databricks
+    ats: greenhouse
+
+  - slug: asana
+    name: Asana
     ats: greenhouse
 
 # To add more companies:
 # 1. Find their Greenhouse slug from careers.{company}.com/jobs
-#    URL format: https://boards.greenhouse.io/boards/{slug}/jobs
-# 2. Add entry below with slug, name, and ats: greenhouse
+# 2. Add entry with slug, name, and ats: greenhouse
 # 3. Re-run main.py
