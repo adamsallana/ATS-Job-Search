@@ -1,34 +1,58 @@
 import csv
 import os
+import re
 
 import yaml
 from ats.greenhouse import fetch_greenhouse_jobs
 from sheets import build_sheet_row, should_use_google_sheets, write_jobs_to_google_sheet
 
 CSV_FIELDNAMES = ['job_id', 'company', 'title', 'location', 'posted_date', 'apply_url']
+TITLE_KEYWORDS = [
+    'backend',
+    'full stack',
+    'full-stack',
+    'developer',
+    'software',
+    'data',
+    'engineer',
+    'platform',
+    'infrastructure',
+    'api',
+    'web',
+    'frontend',
+    'front end',
+    'mobile',
+    'cloud',
+    'ml',
+    'machine learning',
+    'ai',
+    'devops',
+    'systems',
+]
 
 
 def build_csv_row(job):
     return {field: job.get(field, '') for field in CSV_FIELDNAMES}
 
 
-def limit_jobs(jobs):
-    max_jobs_raw = os.getenv('MAX_JOBS', '').strip()
-    if not max_jobs_raw:
-        return jobs
+def title_matches_keywords(title):
+    normalized_title = title.lower()
+    return any(re.search(rf'\b{re.escape(keyword)}\b', normalized_title) for keyword in TITLE_KEYWORDS)
 
-    try:
-        max_jobs = int(max_jobs_raw)
-    except ValueError:
-        print(f"⚠️  Ignoring invalid MAX_JOBS value: {max_jobs_raw}")
-        return jobs
 
-    if max_jobs < 0:
-        return jobs
+def filter_jobs_by_title(jobs):
+    matched_jobs = []
+    skipped_jobs = 0
 
-    limited_jobs = jobs[:max_jobs]
-    print(f"✂️  Capped output to {len(limited_jobs)} jobs via MAX_JOBS")
-    return limited_jobs
+    for job in jobs:
+        title = job.get('title', '')
+        if title_matches_keywords(title):
+            matched_jobs.append(job)
+        else:
+            skipped_jobs += 1
+
+    print(f"🔎 Title filter kept {len(matched_jobs)} jobs and skipped {skipped_jobs} jobs")
+    return matched_jobs
 
 def main():
     """Main entry point for job tracker."""
@@ -63,7 +87,7 @@ def main():
         except Exception as e:
             print(f"    ✗ Error: {e}")
 
-    all_jobs = limit_jobs(all_jobs)
+    all_jobs = filter_jobs_by_title(all_jobs)
     
     # 3. Write to CSV
     if all_jobs:
