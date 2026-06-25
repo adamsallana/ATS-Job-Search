@@ -1,0 +1,29 @@
+# Biotech & SWE companies using Greenhouse
+# Format: slug (from careers URL), name, ats platform
+
+companies:
+  - slug: genentech
+    name: Genentech
+    ats: greenhouse
+  
+  - slug: modernatx
+    name: Moderna
+    ats: greenhouse
+  
+  - slug: recursion
+    name: Recursion Pharmaceuticals
+    ats: greenhouse
+  
+  - slug: flatiron
+    name: Flatiron Health
+    ats: greenhouse
+  
+  - slug: nuna
+    name: Nuna
+    ats: greenhouse
+
+# To add more companies:
+# 1. Find their Greenhouse slug from careers.{company}.com/jobs
+#    URL format: https://boards.greenhouse.io/boards/{slug}/jobs
+# 2. Add entry below with slug, name, and ats: greenhouse
+# 3. Re-run main.py
